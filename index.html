@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking · IdeaPad Slim 5 Ultra</title>
+<meta name="claude:search" content="Ranking sprzedażowy konkursu dla promotorów: liczba sprzedanych laptopów IdeaPad Slim 5 Ultra w podziale na sieci i sklepy. Podium TOP 3, tabela sklepów z numerami i stratą do lidera, data ostatniej aktualizacji. Druga zakładka opisuje laptop i zawiera linki do produktów. Tablica wyników, leaderboard konkursu sprzedażowego.">
+
+<style>
+  :root{
+    --red:#E1140A; --red-dark:#b30f08; --ink:#111; --ink2:#2a2a2a; --muted:#6b6b6b;
+    --bg:#f4f4f5; --card:#fff; --line:#e6e6e8;
+    --gold:#f5b301; --silver:#b8bec7; --bronze:#cd7f4b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .upd{background:var(--red);color:#fff;text-align:center;font-size:15px;padding:10px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .upd b{font-weight:800}
+  .upd #updAgo{opacity:.85}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:1px;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .sample{background:#fff4cc;color:#6b5100;text-align:center;font-size:13px;padding:6px 12px}
+
+  /* HERO */
+  header{background:radial-gradient(1200px 400px at 85% -10%,#3a0b08 0%,transparent 60%),#0d0d0d;color:#fff;padding:22px 20px 70px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top img{height:34px;display:block}
+  .pill{font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:99px}
+  h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:34px 0 10px;font-weight:800}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{color:#cfcfcf;max-width:640px;margin:0;font-size:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:#aaa;text-transform:uppercase;letter-spacing:.05em}
+  .timebar{height:6px;background:rgba(255,255,255,.12);border-radius:9px;margin-top:10px;overflow:hidden}
+  .timebar i{display:block;height:100%;background:var(--red)}
+
+  main{margin-top:-46px;padding:0 16px 40px}
+  .card{background:var(--card);border-radius:18px;box-shadow:0 6px 30px rgba(0,0,0,.08);padding:20px}
+
+  /* TABS */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink2);display:flex;gap:8px;align-items:center}
+  .tab small{background:var(--bg);border-radius:99px;padding:1px 8px;font-weight:600;color:var(--muted)}
+  .tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab[aria-selected=true] small{background:var(--red);color:#fff}
+
+  .netinfo{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin:4px 2px 10px}
+  .netinfo h2{margin:0;font-size:20px}
+  .netinfo span{color:var(--muted);font-size:14px}
+
+  /* PODIUM */
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:12px;margin:18px 0 26px}
+  .step{text-align:center;opacity:0;transform:translateY(20px);animation:rise .6s ease forwards}
+  .step:nth-child(1){animation-delay:.15s}.step:nth-child(2){animation-delay:0s}.step:nth-child(3){animation-delay:.3s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .medal{width:58px;height:58px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+  .p1 .medal{background:var(--gold);width:70px;height:70px;font-size:28px}
+  .p2 .medal{background:var(--silver)}
+  .p3 .medal{background:var(--bronze)}
+  .st-name{font-weight:700;font-size:15px;line-height:1.2;min-height:36px}
+  .st-no{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .block{border-radius:14px 14px 4px 4px;color:#fff;padding:14px 6px;font-variant-numeric:tabular-nums}
+  .block b{display:block;font-size:30px;line-height:1}
+  .block span{font-size:12px;opacity:.85}
+  .p1 .block{background:linear-gradient(180deg,var(--red),var(--red-dark));min-height:150px}
+  .p2 .block{background:#2b2b2b;min-height:115px}
+  .p3 .block{background:#444;min-height:90px}
+  .crown{font-size:26px;display:block;margin-bottom:2px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  .empty{color:var(--muted);text-align:center;padding:30px}
+
+  /* LIST */
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .rk{width:46px;font-weight:800;font-size:17px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .store b{display:block;font-size:15px}
+  .store span{font-size:12px;color:var(--muted)}
+  .bar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden;min-width:80px}
+  .bar i{display:block;height:100%;background:var(--red);border-radius:9px;width:0;transition:width .9s ease}
+  .units{text-align:right;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .units small{font-weight:500;font-size:12px;color:var(--muted)}
+  .gap{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+  .b-lead{background:#fde8e7;color:var(--red-dark)}
+  .b-tie{background:#eef0f3;color:#444}
+  .col-bar{width:32%}
+  @media (max-width:640px){ .col-bar,.gap-col{display:none} .podium{gap:6px} .st-name{font-size:13px} }
+
+  /* INFO */
+  .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  h3{margin:0 0 10px;font-size:17px}
+  ul.rules{margin:0;padding-left:18px;line-height:1.55;color:var(--ink2);font-size:14px}
+  .colors{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .sw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+  button.sw{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 10px 4px 6px;cursor:pointer;font:inherit;font-size:13px}
+  button.sw:hover,button.sw[aria-current=true]{border-color:var(--ink)}
+  .gal-main{background:#fff;border-radius:12px;aspect-ratio:1/1;position:relative}
+  .gal-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+  .gal-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .gal-thumbs button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:0;cursor:pointer;aspect-ratio:1/1;position:relative;overflow:hidden}
+  .gal-thumbs button[aria-current=true]{border-color:var(--red)}
+  .gal-thumbs img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+  .src{font-size:11px;color:var(--muted);margin-top:10px}
+  .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 16px 30px;line-height:1.6}
+  footer .owner{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--ink2);font-size:14px;margin-bottom:6px}
+  footer .owner img{height:26px}
+  .brands{display:flex;align-items:center;gap:12px}
+  .brands .x{color:#777;font-size:18px}
+  .chip{background:#fff;border-radius:6px;padding:6px 10px;display:flex;align-items:center;height:34px}
+  .chip img{height:20px}
+  .top .owner-note{font-size:11px;color:#9a9a9a;margin-top:6px}
+  /* NAWIGACJA STRON */
+  .pagenav{display:inline-flex;gap:4px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 6px 30px rgba(0,0,0,.12);margin-bottom:14px}
+  .pagenav a{text-decoration:none;color:var(--ink2);font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px}
+  .pagenav a[aria-current=page]{background:var(--red);color:#fff}
+  /* PRODUKT */
+  .lead2{font-size:16px;line-height:1.6;color:var(--ink2);margin:0}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 4px}
+  .spec{background:var(--bg);border-radius:12px;padding:12px 14px}
+  .spec b{display:block;font-size:20px;color:var(--ink)}
+  .spec span{font-size:12px;color:var(--muted)}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .feat div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--ink2)}
+  .feat b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .lnk{display:block;text-decoration:none;color:#fff;background:var(--ink);border-radius:14px;padding:16px 18px;transition:transform .15s,background .15s}
+  .lnk:hover{transform:translateY(-2px);background:var(--red)}
+  .lnk small{display:block;color:#bbb;font-size:12px;margin-bottom:4px}
+  .lnk:hover small{color:#ffd9d6}
+  .lnk b{font-size:16px}
+  .lnk i{font-style:normal;float:right}
+  .promo{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:12px 0;font-size:14px;line-height:1.5;color:var(--ink2)}
+  .promo b{color:var(--ink)}
+  .promo.past{opacity:.55}
+  .sec{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="upd" id="updBar"><span class="dot"></span>Ostatnia aktualizacja rankingu: <b id="updTxt">–</b> <span id="updAgo"></span></div>
+<div class="sample" id="sampleBar" hidden>⚠️ Dane przykładowe – podgląd wyglądu strony</div>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brands">
+          <img src="img/lenovo_logo.png" alt="Lenovo">
+          <span class="x">×</span>
+          <span class="chip"><img src="img/salesup_logo.png" alt="SalesUP Polska"></span>
+        </div>
+        <div class="owner-note">Strona należy do SalesUP Polska S.A.</div>
+      </div>
+      <span class="pill">Konkurs sprzedażowy · 27.11.2026 – 31.01.2027</span>
+    </div>
+    <h1>Sprzedaj najwięcej<br><em>IdeaPad Slim 5 Ultra</em><br>i zgarnij go dla siebie 🏆</h1>
+    <p class="lead">W każdej sieci – RTV Euro AGD, Media Expert i Media Markt – wygrywa sklep, który sprzeda najwięcej. Laptop trafia do promotora tego sklepu.</p>
+    <div class="stats">
+      <div class="stat"><span>Sprzedane sztuki (łącznie)</span><b id="sTotal">–</b></div>
+      <div class="stat"><span>Sklepów w grze</span><b id="sCount">–</b></div>
+      <div class="stat"><span>Do końca konkursu</span><b id="sLeft">–</b><div class="timebar"><i id="sTime"></i></div></div>
+      <div class="stat"><span>Laptopy do wygrania</span><b>3 🏆</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="pagenav" aria-label="Sekcje strony">
+      <a href="#ranking" data-page="ranking" aria-current="page">🏆 Ranking</a>
+      <a href="#produkt" data-page="produkt">💻 O produkcie</a>
+    </nav>
+
+    <div id="page-ranking">
+    <section class="card">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="netinfo"><h2 id="netTitle"></h2><span id="netSub"></span></div>
+      <div class="podium" id="podium"></div>
+      <table>
+        <thead><tr><th>#</th><th>Sklep</th><th class="col-bar"></th><th class="gap-col" style="text-align:right">Strata do lidera</th><th style="text-align:right">Sztuki</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h3>📋 Zasady</h3>
+        <ul class="rules">
+          <li>Liczy się sprzedaż IdeaPad Slim 5 Ultra (14IWC11) – obie wersje: Intel Core 5 315 i Core 7 350.</li>
+          <li>Sprzedaż musi być zaraportowana w eRaport z poprawnym numerem seryjnym lub potwierdzeniem sprzedaży.</li>
+          <li>Zwroty i niepotwierdzone sprzedaże nie są wliczane.</li>
+          <li>Liczy się łączna sprzedaż sklepu – jeśli pracuje w nim kilku promotorów, ich sztuki się sumują, a nagrodą muszą się podzielić.</li>
+          <li>Przy remisie wygrywa sklep, który pierwszy osiągnął ten wynik.</li>
+          <li>Zwycięzców ogłosimy po zakończeniu konkursu i weryfikacji sprzedaży.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>🎁 Nagroda</h3>
+        <div class="gal-main"><img id="galMain" src="img/psref/blue_front.jpg" alt="Lenovo IdeaPad Slim 5 Ultra"></div>
+        <div class="gal-thumbs" id="galThumbs">
+          <button aria-current="true"><img src="img/psref/blue_front.jpg" alt="Przód"></button>
+          <button><img src="img/psref/grey_keyboard.jpg" alt="Klawiatura"></button>
+          <button><img src="img/psref/grey_side.jpg" alt="Profil 11,9 mm"></button>
+          <button><img src="img/psref/violet_back.jpg" alt="Tył"></button>
+        </div>
+        <div style="margin-top:12px">Lenovo <b>IdeaPad Slim 5 Ultra</b><br><span style="color:var(--muted);font-size:14px">14" OLED · 1,06 kg · do 20 h pracy</span></div>
+        <div class="colors" id="galColors">
+          <button class="sw" data-pre="pre-blue"><i style="background:#cfe0e8"></i>Chill Blue</button>
+          <button class="sw" data-pre="pre-grey"><i style="background:#9a9ea3"></i>Lowkey Grey</button>
+          <button class="sw" data-pre="pre-violet"><i style="background:#c7b6dc"></i>Dreamy Violet</button>
+        </div>
+        <div class="src">Zdjęcia: Lenovo PSREF</div>
+        <div hidden aria-hidden="true"><img id="pre-blue" src="img/psref/blue_pair.jpg" alt=""><img id="pre-grey" src="img/psref/grey_pair.jpg" alt=""><img id="pre-violet" src="img/psref/violet_pair.jpg" alt=""></div>
+      </section>
+    </div>
+    </div><!-- /page-ranking -->
+
+    <div id="page-produkt" hidden>
+      <section class="card">
+        <h2 style="margin:0 0 8px;font-size:24px">Lenovo IdeaPad Slim 5 Ultra <span style="color:var(--muted);font-weight:500;font-size:16px">14IWC11</span></h2>
+        <img src="img/psref/blue_front.jpg" alt="IdeaPad Slim 5 Ultra" style="float:right;width:min(320px,40%);margin:-10px 0 10px 16px">
+        <p class="lead2">Laptop dla osób, które cały dzień są w ruchu – na studiach, w pracy, w kawiarni – i nie chcą nosić ciężkiego sprzętu. Bardzo lekki i cienki, a przy tym w aluminiowej obudowie odpornej na trudne warunki i z baterią na cały dzień.</p>
+        <div class="specs">
+          <div class="spec"><b>1,06 kg</b><span>waga</span></div>
+          <div class="spec"><b>11,9 mm</b><span>grubość</span></div>
+          <div class="spec"><b>do 20 h</b><span>pracy na baterii</span></div>
+          <div class="spec"><b>14" OLED</b><span>1920 × 1200, 16:10</span></div>
+          <div class="spec"><b>16 GB</b><span>LPDDR5X RAM</span></div>
+          <div class="spec"><b>512 GB</b><span>SSD NVMe</span></div>
+        </div>
+        <div style="clear:both"></div>
+      </section>
+
+      <section class="card sec">
+        <h3>✅ Dlaczego warto go polecić</h3>
+        <div class="feat">
+          <div><b>👀 Ekran przyjazny dla oczu</b>Matryca OLED 14" ze 100% pokrycia DCI-P3 i certyfikatami TÜV Rheinland (mniej niebieskiego światła, brak migotania). Proporcje 16:10 – wygodne do dokumentów i notatek.</div>
+          <div><b>🔋 Bateria na cały dzień</b>Do 20 godzin pracy. Gdy zabraknie prądu, 15 minut ładowania przez USB-C daje kolejne 2 godziny.</div>
+          <div><b>⚡ Wydajność i AI</b>6-rdzeniowy procesor Intel Core (seria WildCat) z NPU do 17 TOPS, 16 GB RAM LPDDR5X i dysk SSD 512 GB NVMe.</div>
+          <div><b>🪶 Lekki i wytrzymały</b>1,06 kg i 11,9 mm, w pełni aluminiowa obudowa, która przeszła 21 testów standardu MIL-STD-810H.</div>
+          <div><b>🎥 Gotowy na wideorozmowy</b>Kamera FHD z podczerwienią (Windows Hello) i fizyczną zasłonką, dwa mikrofony, głośniki Dolby Audio, trzy porty USB-C.</div>
+          <div><b>🎨 Trzy kolory</b><span class="colors" style="margin-top:6px"><span class="sw"><i style="background:#cfe0e8"></i>Chill Blue</span><span class="sw"><i style="background:#9a9ea3"></i>Lowkey Grey</span><span class="sw"><i style="background:#c7b6dc"></i>Dreamy Violet</span></span></div>
+        </div>
+      </section>
+
+      <section class="card sec">
+        <h3>🔗 Zobacz model na eLenovo</h3>
+        <div class="links">
+          <a class="lnk" href="https://elenovo.pl/lenovo-ideapad-slim-5-ultra-14iwc11-intel-core-5-315-14-16gb-512gb-ssd-w11-home" target="_blank" rel="noopener"><small>IdeaPad Slim 5 Ultra 14IWC11</small><b>Intel Core 5 315</b><i>↗</i></a>
+          <a class="lnk" href="https://elenovo.pl/lenovo-ideapad-slim-5-ultra-14iwc11-intel-core-7-350-14-16gb-512gb-ssd-w11-home" target="_blank" rel="noopener"><small>IdeaPad Slim 5 Ultra 14IWC11</small><b>Intel Core 7 350</b><i>↗</i></a>
+          <a class="lnk" href="https://elenovo.pl/kategoria/seria-ideapad-slim-5/" target="_blank" rel="noopener"><small>Cała seria</small><b>IdeaPad Slim 5</b><i>↗</i></a>
+        </div>
+      </section>
+
+      <section class="card sec">
+        <h3>📺 Argumenty dla klienta</h3>
+        <div class="promo"><b>Reklama w TV</b> – model wkrótce pojawi się w spotach w telewizji ogólnodostępnej, więc klienci będą o niego pytać.</div>
+        <div class="promo" data-until="2027-01-06"><b>Świąteczny cashback (04.12.2026 – 06.01.2027)</b> – przy zakupie min. 2 produktów Lenovo 60 zł zwrotu za każde wydane 500 zł, maksymalnie 2000 zł. Promocja nie obejmuje produktów z Windows Professional. <a href="https://www.cashback.lenovopolska.pl/" target="_blank" rel="noopener">Szczegóły i regulamin ↗</a></div>
+        <div class="promo" data-until="2026-12-01"><b>Przedsprzedaż (do 01.12.2026)</b> – słuchawki YOGA z redukcją szumów o wartości 799 zł gratis.</div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="owner"><img src="img/salesup_logo.png" alt="SalesUP Polska"><span>Strona należy do <b>SalesUP Polska S.A.</b></span></div>
+  SalesUP Polska S.A. · ul. Sternicza 78A, 01-350 Warszawa · <a href="https://www.salesup.pl/" target="_blank" rel="noopener" style="color:inherit">salesup.pl</a><br>
+  Ranking nie zawiera danych osobowych – pokazuje wyłącznie sklepy, ich numery i liczbę sprzedanych sztuk.
+</footer>
+
+<script>
+// DANE RANKINGU — z eRaportu (Sprzedaż własna), generowane przez aktualizacja/pobierz_z_eraportu.js
+// Jeden wpis = jeden sklep (suma sprzedaży wszystkich jego promotorów; RODO: bez imion i nazwisk).
+// units      – potwierdzone sztuki IdeaPad Slim 5 Ultra (bez zwrotów)
+// reachedAt  – kiedy sklep osiągnął obecny wynik (rozstrzyga remisy)
+window.RANKING_DATA = {
+  "sample": false,
+  "updatedAt": "2026-12-15T23:16:22",
+  "entries": [
+    {
+      "network": "Media Expert",
+      "store": "Bydgoszcz 5",
+      "storeNo": "S435",
+      "units": 2,
+      "reachedAt": "2026-12-02T14:05:00"
+    },
+    {
+      "network": "Media Expert",
+      "store": "Szczecin 2",
+      "storeNo": "S479",
+      "units": 2,
+      "reachedAt": "2026-12-05T16:00:00"
+    },
+    {
+      "network": "RTV Euro AGD",
+      "store": "Galeria Przymorze",
+      "storeNo": "L4",
+      "units": 2,
+      "reachedAt": "2026-12-07T11:28:00"
+    },
+    {
+      "network": "Media Expert",
+      "store": "Leszno 3",
+      "storeNo": "S481",
+      "units": 2,
+      "reachedAt": "2026-12-10T11:02:00"
+    },
+    {
+      "network": "RTV Euro AGD",
+      "store": "Winogrady",
+      "storeNo": "25",
+      "units": 1,
+      "reachedAt": "2026-11-30T19:27:00"
+    },
+    {
+      "network": "Media Expert",
+      "store": "Ostrów Wielkopolski 2",
+      "storeNo": "S163",
+      "units": 1,
+      "reachedAt": "2026-12-06T19:53:00"
+    },
+    {
+      "network": "Media Expert",
+      "store": "Kielce 2",
+      "storeNo": "S170",
+      "units": 1,
+      "reachedAt": "2026-12-08T13:22:00"
+    },
+    {
+      "network": "Media Markt",
+      "store": "Krakow 4",
+      "storeNo": "P520",
+      "units": 1,
+      "reachedAt": "2026-12-12T15:09:00"
+    }
+  ]
+};
+</script>
+<script>
+(function(){
+  const NETWORKS = ["Media Expert","RTV Euro AGD","Media Markt"];
+  const START = new Date("2026-11-27T00:00:00"), END = new Date("2027-01-31T23:59:59");
+  const D = window.RANKING_DATA || {entries:[]};
+  const fmtDate = s => new Date(s).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  const pcs = n => n===1 ? "szt." : "szt.";
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  if (D.sample) document.getElementById("sampleBar").hidden = false;
+
+  // Sort: więcej sztuk wyżej; remis -> kto wcześniej osiągnął wynik
+  const byNet = {};
+  NETWORKS.forEach(n => byNet[n] = D.entries.filter(e => e.network===n)
+    .sort((a,b) => b.units-a.units || new Date(a.reachedAt)-new Date(b.reachedAt)));
+
+  // Statystyki
+  const total = D.entries.reduce((s,e)=>s+e.units,0);
+  document.getElementById("sTotal").textContent = total;
+  document.getElementById("sCount").textContent = D.entries.length;
+  if (D.updatedAt){
+    const u = new Date(D.updatedAt);
+    document.getElementById("updTxt").textContent = u.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    const ago = () => { const m = Math.round((Date.now()-u)/6e4);
+      document.getElementById("updAgo").textContent = m<1 ? "(przed chwilą)" : m<60 ? "("+m+" min temu)" : m<1440 ? "("+Math.floor(m/60)+" godz. temu)" : "("+Math.floor(m/1440)+" dni temu)"; };
+    ago(); setInterval(ago, 60000);
+  }
+  const now = new Date();
+  const daysLeft = Math.max(0, Math.ceil((END-now)/864e5));
+  document.getElementById("sLeft").textContent = now > END ? "Koniec 🏁" : daysLeft + " dni";
+  document.getElementById("sTime").style.width = Math.min(100, Math.max(0,(now-START)/(END-START)*100)) + "%";
+
+  // Zakładki
+  const tabs = document.getElementById("tabs");
+  NETWORKS.forEach((n,i) => {
+    const b = document.createElement("button");
+    b.className="tab"; b.role="tab"; b.setAttribute("aria-selected", i===0);
+    b.innerHTML = esc(n) + ' <small>' + byNet[n].reduce((s,e)=>s+e.units,0) + ' szt.</small>';
+    b.onclick = () => { [...tabs.children].forEach(t=>t.setAttribute("aria-selected", t===b)); render(n); };
+    tabs.appendChild(b);
+  });
+
+  function render(net){
+    const rows = byNet[net];
+    document.getElementById("netTitle").textContent = net;
+    document.getElementById("netSub").textContent = rows.length + " sklepów · " + rows.reduce((s,e)=>s+e.units,0) + " szt.";
+
+    const pod = document.getElementById("podium");
+    if (!rows.length){ pod.innerHTML = '<div class="empty" style="grid-column:1/-1">Brak sprzedaży w tej sieci – pierwsza sztuka daje prowadzenie!</div>'; }
+    else {
+      const order = [1,0,2]; // srebro, złoto, brąz
+      pod.innerHTML = order.map(i => {
+        const e = rows[i]; if (!e) return "<div></div>";
+        return '<div class="step p'+(i+1)+'">' +
+          (i===0 ? '<span class="crown">👑</span>' : '') +
+          '<div class="medal">'+(i+1)+'</div>' +
+          '<div class="st-name">'+esc(e.store)+'</div><div class="st-no">nr '+esc(e.storeNo)+'</div>' +
+          '<div class="block"><b>'+e.units+'</b><span>'+pcs(e.units)+'</span></div></div>';
+      }).join("");
+    }
+
+    const max = rows[0] ? rows[0].units : 1;
+    document.getElementById("list").innerHTML = rows.map((e,i) => {
+      const tie = rows.some((o,j)=>j!==i && o.units===e.units);
+      const badge = i===0 ? '<span class="badge b-lead">Lider sieci</span>'
+                  : tie ? '<span class="badge b-tie" title="Przy remisie decyduje, który sklep pierwszy osiągnął wynik">remis · '+fmtDate(e.reachedAt)+'</span>' : '';
+      const gap = i===0 ? '—' : (max===e.units ? '0' : '−' + (max - e.units));
+      return '<tr><td class="rk">'+(i+1)+'</td>' +
+        '<td class="store"><b>'+esc(e.store)+badge+'</b><span>nr sklepu '+esc(e.storeNo)+'</span></td>' +
+        '<td class="col-bar"><div class="bar"><i data-w="'+(e.units/max*100)+'"></i></div></td>' +
+        '<td class="gap gap-col">'+gap+'</td>' +
+        '<td class="units">'+e.units+' <small>szt.</small></td></tr>';
+    }).join("") || '<tr><td colspan="5" class="empty">Brak wpisów</td></tr>';
+    requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%"));
+  }
+
+  render(NETWORKS[0]);
+
+  // Galeria nagrody
+  const galMain = document.getElementById("galMain");
+  document.querySelectorAll("#galThumbs button, #galColors button").forEach(b => b.addEventListener("click", () => {
+    galMain.style.opacity = 0;
+    const srcImg = b.dataset.pre ? document.getElementById(b.dataset.pre) : b.querySelector("img");
+    setTimeout(() => { galMain.src = srcImg.src; galMain.style.opacity = 1; }, 150);
+    document.querySelectorAll("#galThumbs button, #galColors button").forEach(x => x.setAttribute("aria-current", x === b));
+  }));
+
+  // Zakładki strony: Ranking / O produkcie
+  const today = new Date(); today.setHours(0,0,0,0);
+  document.querySelectorAll(".promo[data-until]").forEach(el => { if (new Date(el.dataset.until) < today) { el.classList.add("past"); el.querySelector("b").insertAdjacentText("afterend", " (zakończona)"); } });
+  function showPage(page){
+    document.getElementById("page-ranking").hidden = page !== "ranking";
+    document.getElementById("page-produkt").hidden = page !== "produkt";
+    document.querySelectorAll(".pagenav a").forEach(a => a.dataset.page === page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  }
+  document.querySelectorAll(".pagenav a").forEach(a => a.addEventListener("click", ev => {
+    ev.preventDefault(); showPage(a.dataset.page);
+    try { history.replaceState(null, "", "#" + a.dataset.page); } catch (e) {}
+  }));
+  showPage(location.hash === "#produkt" ? "produkt" : "ranking");
+})();
+</script>
+</body>
+</html>
