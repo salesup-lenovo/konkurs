@@ -385,7 +385,7 @@ window.RANKING_DATA = {
   function render(net){
     const rows = byNet[net];
     document.getElementById("netTitle").textContent = net;
-    document.getElementById("netSub").textContent = rows.length + " sklepów · " + rows.reduce((s,e)=>s+e.units,0) + " szt.";
+    document.getElementById("netSub").textContent = rows.length + " " + (rows.length===1 ? "sklep" : ([2,3,4].includes(rows.length%10) && ![12,13,14].includes(rows.length%100) ? "sklepy" : "sklepów")) + " · " + rows.reduce((s,e)=>s+e.units,0) + " szt.";
 
     const pod = document.getElementById("podium");
     if (!rows.length){ pod.innerHTML = '<div class="empty" style="grid-column:1/-1">Brak sprzedaży w tej sieci – pierwsza sztuka daje prowadzenie!</div>'; }
